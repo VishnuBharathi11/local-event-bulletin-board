@@ -2,7 +2,7 @@
 
 ## Objective
 
-Phase 3 adds Gemini as a grounded explanation layer on top of the Phase 2 deterministic trend engine.
+Phase 3 adds Gemini as a grounded explanation layer on top of the Phase 2 deterministic trend engine. The current quantitative evidence contract is `phase2-deterministic-trends-v2`.
 
 The architecture is intentionally one-directional:
 
@@ -87,14 +87,14 @@ The Gemini prompt explicitly requires:
 - Do not invent event names, numbers, locations, categories, causes, or user behavior.
 - Distinguish measured facts from interpretation.
 - State when evidence is insufficient.
-- Treat Phase 2 as the source of quantitative truth.
+- Treat the deterministic trend engine as the source of quantitative truth.
 - Do not expose internal implementation details or identifiers.
 
 The temperature is intentionally low (`0.2`) because this is an analytical explanation layer, not creative generation.
 
 ## Phase boundary
 
-The existing `POST /api/chatbot/chat` endpoint remains a Phase 2 foundation endpoint and is not converted into the complete conversational assistant yet.
+The existing `POST /api/chatbot/chat` endpoint remains a conversational orchestration endpoint and is not converted into the complete conversational assistant yet.
 
 Phase 4 will add intent handling and the React chatbot experience. It will use the Phase 2 tools and Phase 3 Gemini explanation capability rather than bypassing them.
 
