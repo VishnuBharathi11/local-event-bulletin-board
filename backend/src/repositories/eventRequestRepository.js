@@ -17,6 +17,11 @@ async function getEventRequests() {
   return snapshot.docs.map(fromFirestoreDocument)
 }
 
+async function getAllEventRequests() {
+  const snapshot = await getRequestCollection().orderBy('createdAt', 'asc').get()
+  return snapshot.docs.map(fromFirestoreDocument)
+}
+
 async function getUserEventRequests(userId) {
   const snapshot = await getRequestCollection().where('organizerId', '==', userId).get()
   return snapshot.docs.map(fromFirestoreDocument).sort((a, b) => b.createdAt - a.createdAt)
@@ -162,6 +167,7 @@ module.exports = {
   ACTIVE_REQUEST_STATUSES,
   buildActiveEventRequestQuery,
   getEventRequests,
+  getAllEventRequests,
   getUserEventRequests,
   getEventRequestById,
   createEventRequest,
